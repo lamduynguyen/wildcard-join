@@ -35,6 +35,60 @@ auto Skeleton::Segment::GetNextLiteralOffset(u16 start_pos) const -> u16 {
 }
 
 // --------------------------------------------------------------------------------------------
+// Segment metadata, all in code points
+
+// Code points of a byte span. The caller passes the cleaned span end
+// (escape prefixes removed) so tokenization plays no role here.
+auto Skeleton::CountCodePoints(const char *begin, const char *end) -> u32 {
+  assert(begin <= end);
+  auto cnt = 0U;
+  auto cur = begin;
+  while (cur < end) {
+    const auto next = umbra::Utf8::readCodePoint(cur, end);
+    cur             = next.next;
+    cnt++;
+  }
+  return cnt;
+}
+
+// |B| in code points: longest proper prefix of `lit` (l1_clean_len bytes,
+// already escape-stripped, the same bytes fed to the trie) that is also a
+// suffix of it. Textbook LPS (KMP failure) loop on the first literal only;
+// the chain property of lps makes comparing single code points sufficient,
+// no range compares needed.
+auto Skeleton::BorderCodePoints(const char *lit, u32 l1_clean_len) -> u32 {
+  if (l1_clean_len == 0) { return 0; }
+  assert(lit != nullptr);
+  const char *const lit_end = lit + l1_clean_len;
+
+  struct Cp {
+    u32 start;  // byte offset of the code point within lit
+    u32 len;    // byte length of the code point
+  };
+
+  std::vector<Cp> cps;
+  for (auto p = lit; p < lit_end;) {
+    const auto next = umbra::Utf8::readCodePoint(p, lit_end);
+    cps.push_back({static_cast<u32>(p - lit), static_cast<u32>(next.next - p)});
+    p = next.next;
+  }
+  const auto cp_cnt = static_cast<u32>(cps.size());
+
+  const auto cp_eq = [&](u32 a, u32 b) {
+    return cps[a].len == cps[b].len && std::memcmp(lit + cps[a].start, lit + cps[b].start, cps[a].len) == 0;
+  };
+
+  std::vector<u32> lps(cp_cnt, 0);
+  for (u32 i = 1; i < cp_cnt; i++) {
+    auto k = lps[i - 1];
+    while (k > 0 && !cp_eq(k, i)) { k = lps[k - 1]; }
+    if (cp_eq(k, i)) { k++; }
+    lps[i] = k;
+  }
+  return lps[cp_cnt - 1];
+}
+
+// --------------------------------------------------------------------------------------------
 // Skeleton::SpecialMatchEmptyPattern
 // Should only be called if the pattern contains only %, _, and escape sequences.
 
@@ -119,32 +173,33 @@ void Skeleton::FoldLiteralFreeSegments() {
     seg_.erase(seg_.begin() + idx);
   }
 
-  // The counts above moved, and max_underscore_cnt sizes the LRU cache, so it
-  // has to cover them again. Too large only costs memory, too small evicts a
-  // live alignment and turns into a missed match.
+  // The counts above moved, and max_underscore_cnt still feeds the matching
+  // logic, so it has to cover them again.
   for (auto &segment : seg_) {
     segment.max_underscore_cnt =
       std::max({segment.max_underscore_cnt, segment.prefix_underscore_cnt, segment.suffix_underscore_cnt});
   }
 }
 
-// Cap must accommodate every alignment that may be in match_ simultaneously.
-// With a prefix `%` and repeated literals, many alignments can ripen at the
-// same codepoint; bounding by max_underscore_cnt alone evicts valid entries.
-static inline auto LruCapForSegment(const Skeleton::Segment &seg) -> u64 {
-  u64 cap = seg.max_underscore_cnt + 1;
-  if (!seg.literal_offset.empty()) { cap = std::max<u64>(cap, static_cast<u64>(seg.literal_offset.back()) + 1); }
-  return cap;
+// Capacity bound on the FIFO cache: at most ceil(l / p) partial states of a
+// segment can be live at once. Each lives at most l (segment length in code
+// points) and births are at least p = |L1| - |B| apart, where B is L1's
+// longest border (KMP logic on L1 only). Segments during folding are handled
+// by the fact that folding only ever moves underscores across a `%`, and the
+// pre-fold segments' bound is subsumed by the merged segment's cp_len.
+auto Skeleton::FifoCapForSegment(const Skeleton::Segment &seg) -> u64 {
+  assert(seg.l1_period > 0);
+  return (seg.cp_len + seg.l1_period - 1) / seg.l1_period;
 }
 
 auto Skeleton::InitializeMatcher() const -> Matcher {
   assert(!seg_.empty());
-  return Matcher(LruCapForSegment(seg_[0]));
+  return Matcher(FifoCapForSegment(seg_[0]));
 }
 
 void Skeleton::ResetMatcher(Matcher &matcher) const {
   assert(!seg_.empty());
-  matcher.Reset(LruCapForSegment(seg_[0]));
+  matcher.Reset(FifoCapForSegment(seg_[0]));
 }
 
 auto Skeleton::SegmentTailEnd(const MatchingOutputType &ac_match, u64 curr_segment_idx, const char *text,
@@ -223,7 +278,7 @@ auto Matcher::AdvanceNextSegment(const Skeleton &sket, u64 min_text_next_start_p
   segment_idx_++;
   min_text_start_pos_ = min_text_next_start_pos;
   if (segment_idx_ < sket.Size()) {
-    match_.Reset(LruCapForSegment(sket[segment_idx_]));
+    match_.Reset(Skeleton::FifoCapForSegment(sket[segment_idx_]));
     return true;
   }
   return false;

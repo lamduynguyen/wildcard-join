@@ -9,20 +9,20 @@
 namespace aho_corasick {
 
 template <typename key_t, typename value_t>
-class LRUCache {
+class FIFOCache {
  public:
   typedef typename std::pair<key_t, value_t> key_value_pair_t;
   typedef typename std::list<key_value_pair_t>::iterator list_iterator_t;
 
-  LRUCache(size_t max_size = 0) : max_size_(max_size) {}
+  FIFOCache(size_t max_size = 0) : max_size_(max_size) {}
 
   inline void Upsert(const key_t &key, const value_t &value) {
     auto it = item_map_.find(key);
-    item_list_.push_front(key_value_pair_t(key, value));
     if (it != item_map_.end()) {
-      item_list_.erase(it->second);
-      item_map_.erase(it);
+      it->second->second = value;
+      return;
     }
+    item_list_.push_front(key_value_pair_t(key, value));
     item_map_[key] = item_list_.begin();
 
     if (item_map_.size() > max_size_) {
@@ -47,7 +47,7 @@ class LRUCache {
   inline auto Size() const { return item_map_.size(); }
 
   // Empty the cache and give it a new capacity, keeping whatever the hash map
-  // has already allocated. Assigning a freshly constructed LRUCache does the
+  // has already allocated. Assigning a freshly constructed FIFOCache does the
   // same thing logically but throws the bucket array away, and the matcher
   // does this once per segment boundary per row.
   inline void Reset(size_t max_size) {

@@ -61,7 +61,7 @@ struct TextParserIterator {
    * @brief Allocate the per-pattern matcher state without pointing at a text.
    *
    * Use this when probing many texts against the same pattern set, together
-   * with ResetText(). Building the matchers costs one LRU cache per pattern,
+   * with ResetText(). Building the matchers costs one FIFO cache per pattern,
    * so doing it per text makes the probe O(patterns) per row even for rows
    * that match nothing.
    */
@@ -120,7 +120,7 @@ struct TextParserIterator {
    * @brief Record that instances[pattern_id] is no longer in its initial state.
    *
    * A flag array plus a list, rather than a generation counter, because
-   * ResetText has to visit every dirty matcher anyway to empty its LRU cache.
+   * ResetText has to visit every dirty matcher anyway to empty its FIFO cache.
    * Once you are walking the list, clearing the flag on the way is free and a
    * counter buys nothing.
    */

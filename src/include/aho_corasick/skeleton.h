@@ -3,7 +3,7 @@
 #include "aho_corasick/aho_corasick.h"
 #include "aho_corasick/delay_queue.h"
 #include "aho_corasick/tokenizer.h"
-#include "common/lrucache.h"
+#include "common/fifocache.h"
 #include "common/typedef.h"
 #include "common/util.h"
 
@@ -55,7 +55,7 @@ class Matcher {
  private:
   u64 segment_idx_        = 0;  // The idx of the skeleton segment
   u64 min_text_start_pos_ = 0;  // The min starting offset in text that we can continue matching for seg[segment_idx]
-  LRUCache<u64, u16> match_;    // A mapping of (text_cur - pat_cur) => pat_cur
+  FIFOCache<u64, u16> match_;   // A mapping of (text_cur - pat_cur) => pat_cur
 };
 
 // Per-pattern Skeleton
@@ -92,8 +92,24 @@ class Skeleton {
     u32 prefix_underscore_cnt = 0;
     u32 suffix_underscore_cnt = 0;
     u32 max_underscore_cnt    = 0;
-    bool has_prefix_percent   = false;
-    bool has_suffix_percent   = false;
+
+    // Metadata for the FIFO capacity bound. Segment length l and the first
+    // literal L1, both in code points (an escaped % is one byte in the
+    // pattern but one code point in the text, so raw byte lengths of the
+    // pattern are wrong for both).
+    //
+    // l1_period is the minimum distance between two occurrences of L1 in the
+    // text: the KMP border idea applied to L1 alone. Two occurrences closer
+    // than |L1| would overlap, and their overlap is a prefix of L1 that is
+    // also its suffix; the longest such border B bounds that overlap from
+    // above, so occurrences are at least |L1| - |B| apart. Entries a segment
+    // keeps live at most l code points and are born at least l1_period apart,
+    // so at most ceil(l / l1_period) of them are simultaneously active.
+    u32 cp_len    = 0;  // l, whole segment (literals + underscores), in code points
+    u32 l1_cp_len = 0;  // |L1| in code points
+    u32 l1_period = 0;  // |L1| - |B|, the minimum L1-to-L1 distance
+    bool has_prefix_percent = false;
+    bool has_suffix_percent = false;
 
     auto HasLiteral() const -> bool { return !literal_offset.empty(); }
 
@@ -121,7 +137,15 @@ class Skeleton {
       auto match               = Segment();
       match.has_prefix_percent = (seg_idx > 0) || (seg->start > 0);
 
+      // l = cp_len: segment length in code points of the escape-stripped
+      // pattern (an escaped `%` is two pattern bytes but one clean code
+      // point, so the raw byte length would be wrong).
+      std::vector<char> seg_buf(seg->len);
+      const auto seg_clean = tok.StripEscapes(*seg, seg_buf.data());
+      match.cp_len         = CountCodePoints(seg_clean.data(), seg_clean.data() + seg_clean.size());
+
       auto prev_lit_end = seg->start;
+      std::optional<LiteralSpan> l1;
       while (auto lit = tok.NextLiteral(*seg)) {
         // Everything between two literals of a segment is unescaped `_`, one
         // byte each, because an escaped `_` is not a delimiter and ends up
@@ -133,6 +157,7 @@ class Skeleton {
         prev_lit_end             = lit->start + lit->len;
 
         match.Insert(lit->start - lit->escape_prefix_before_start);
+        if (!l1) { l1 = lit; }
         literal_fn(tok, *lit);
         only_wildcard_ = false;
       }
@@ -140,6 +165,17 @@ class Skeleton {
       const auto seg_end          = seg->start + seg->len;
       match.suffix_underscore_cnt = seg_end - prev_lit_end;
       match.max_underscore_cnt    = std::max(match.max_underscore_cnt, match.suffix_underscore_cnt);
+
+      if (l1) {
+        // p = |L1| - |B|, on the cleaned first literal -- the same bytes
+        // StripEscapes feeds into the trie. B is L1's longest proper prefix
+        // that is also a suffix (KMP border logic, L1 only).
+        std::vector<char> l1_buf(l1->len);
+        const auto l1_clean = tok.StripEscapes(*l1, l1_buf.data());
+        const auto l1_bytes = static_cast<u32>(l1_clean.size());
+        match.l1_cp_len     = CountCodePoints(l1_clean.data(), l1_clean.data() + l1_bytes);
+        match.l1_period     = match.l1_cp_len - BorderCodePoints(l1_clean.data(), l1_bytes);
+      }
 
       seg_.emplace_back(std::move(match));
       seg_idx++;
@@ -189,6 +225,18 @@ class Skeleton {
   auto InitializeMatcher() const -> Matcher;
   void ResetMatcher(Matcher &matcher) const;
 
+  // Segment metadata helpers, on cleaned pattern bytes (escape prefixes
+  // removed). CountCodePoints returns the span's length in code points.
+  // BorderCodePoints returns |B|, L1's longest proper prefix that is also a
+  // suffix (the KMP border), in code points.
+  static auto CountCodePoints(const char *begin, const char *end) -> u32;
+  static auto BorderCodePoints(const char *lit, u32 l1_clean_len) -> u32;
+
+  /// ceil(cp_len / l1_period), the upper bound on simultaneously live
+  /// entries of a segment. Both inputs are on Segment; this only puts the
+  /// formula in one place.
+  static auto FifoCapForSegment(const Segment &seg) -> u64;
+
   /**
    * @brief Byte offset just past this segment's trailing underscores.
    *
@@ -208,7 +256,7 @@ class Skeleton {
    */
   auto ValidLastLiteral(u64 curr_segment_idx, u64 tail_end, u64 text_length) const -> bool;
 
- private:
+  private:
   friend class Matcher;
 
   /**

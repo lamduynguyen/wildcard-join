@@ -58,7 +58,7 @@ inline void ApplyWildcardOnly(BuildSide &b, const std::string &text, std::vector
 }
 
 // One row through an iterator the caller owns and reuses. This is the shape
-// the benchmark times, because building an iterator per row allocates an LRU
+// the benchmark times, because building an iterator per row allocates a FIFO cache
 // cache per pattern and that allocation is the whole per-row cost once M is
 // large.
 inline void Drive(BuildSide &b, TextParserIterator &iter, const std::string &text, std::vector<bool> &result) {

@@ -3,7 +3,7 @@
 // Everything else in test/ is a case somebody thought of. The cases that have
 // actually been wrong in this repo were not thought of: a delayed underscore
 // landing on a multi-byte code point, a matcher left parked on a later segment
-// when the previous row ran out, an LRU cache reallocating under the iterator.
+// when the previous row ran out, an FIFO cache reallocating under the iterator.
 // Those are found by running a lot of random input through two implementations
 // and comparing, which is what this does.
 //

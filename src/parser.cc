@@ -70,7 +70,7 @@ void TextParserIterator::IterateOneCodePoint(BitMap &result) {
     const auto &segment = sket[matcher.CurrentSegmentIdx()];
 
     // Before the call, not after a successful one: TryMatchingLiteral can
-    // consume an LRU entry and still return false.
+    // consume a FIFO cache entry and still return false.
     MarkDirty(pat_id);
     if (!matcher.TryMatchingLiteral(sket, match, codepoint_idx, queue, text, text_len)) { continue; }
 

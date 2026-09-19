@@ -111,7 +111,7 @@ Checks: >
 # unreadable. When a header is added under common/ it has to be added here too,
 # which is the correct default for a directory that already holds three files
 # nobody in this group wrote.
-HeaderFilterRegex: 'src/include/(aho_corasick|art|kmp)/[^/]+\.h$|src/include/common/(constant|lrucache|typedef|util)\.h$|test/[^/]+\.h$'
+HeaderFilterRegex: 'src/include/(aho_corasick|art|kmp)/[^/]+\.h$|src/include/common/(constant|fifocache|typedef|util)\.h$|test/[^/]+\.h$'
 
 WarningsAsErrors: '*'
 

@@ -73,7 +73,7 @@ inline auto BuildAc(std::vector<std::string> &patterns, std::string_view escape 
 // test/matcher.h::AhoCorasickMultiplePatterns.
 //
 // The iterator is owned by the caller and reused across rows. Constructing one
-// per row allocates an LRU cache per pattern, which is the whole per-row cost
+// per row allocates a FIFO cache per pattern, which is the whole per-row cost
 // once M gets large.
 inline auto AcProbe(const AcBuild &b, aho_corasick::TextParserIterator &iter, const std::string &text,
                     std::vector<bool> &result) -> void {

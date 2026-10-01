@@ -94,7 +94,7 @@ void TextParserIterator::ContinueParseText(OutputEmitType &result) {
   result.clear();
 
   const auto *cp     = text + text_offset;
-  const auto cp_info = umbra::Utf8::readCodePoint(cp, text + text_len);
+  const auto cp_info = dummy::Utf8::readCodePoint(cp, text + text_len);
   const auto cp_len  = cp_info.next - cp;
 
   auto next = AhoCorasick::VisitCodePoint(ptr, cp, cp_len);

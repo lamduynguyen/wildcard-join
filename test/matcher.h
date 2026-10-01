@@ -36,11 +36,11 @@ inline bool GreedyMatching(const char *sdata, size_t slen, const char *pdata, si
 
   while (sidx < slen) {
     if (pidx < plen) {
-      auto pchar = umbra::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
+      auto pchar = dummy::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
 
       // Case 1: '_' matches exactly one Unicode codepoint
       if (pchar.codePoint == Tokenizer::UNDERSCORE) {
-        auto schar = umbra::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
+        auto schar = dummy::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
         sidx       = schar.next - sdata;
         pidx       = pchar.next - pdata;
         continue;
@@ -48,7 +48,7 @@ inline bool GreedyMatching(const char *sdata, size_t slen, const char *pdata, si
 
       // Case 2: exact Unicode codepoint match
       if (pchar.codePoint != Tokenizer::PERCENTAGE) {
-        auto schar = umbra::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
+        auto schar = dummy::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
         if (pchar.codePoint == schar.codePoint) {
           sidx = schar.next - sdata;
           pidx = pchar.next - pdata;
@@ -68,7 +68,7 @@ inline bool GreedyMatching(const char *sdata, size_t slen, const char *pdata, si
     // Case 4: mismatch -- backtrack to last '%'
     if (star_pidx != (size_t)-1) {
       // consume one more Unicode codepoint from string
-      auto schar = umbra::Utf8::readCodePoint(&sdata[star_sidx], sdata + slen);
+      auto schar = dummy::Utf8::readCodePoint(&sdata[star_sidx], sdata + slen);
       star_sidx  = schar.next - sdata;
 
       sidx = star_sidx;
@@ -81,7 +81,7 @@ inline bool GreedyMatching(const char *sdata, size_t slen, const char *pdata, si
 
   // Consume remaining '%' in pattern
   while (pidx < plen) {
-    auto pchar = umbra::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
+    auto pchar = dummy::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
     if (pchar.codePoint != Tokenizer::PERCENTAGE) break;
     pidx = pchar.next - pdata;
   }

@@ -46,8 +46,8 @@ inline auto NljRecursiveMatch(const char *sdata, size_t slen, const char *pdata,
   size_t pidx = 0;
   size_t sidx = 0;
   for (; pidx < plen && sidx < slen;) {
-    auto pchar      = umbra::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
-    auto schar      = umbra::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
+    auto pchar      = dummy::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
+    auto schar      = dummy::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
     bool is_literal = false;
 
     if (esc != 0 && pchar.codePoint == esc) {
@@ -56,7 +56,7 @@ inline auto NljRecursiveMatch(const char *sdata, size_t slen, const char *pdata,
       // here it just fails to match, because this is an oracle for the
       // matching answer and not for the parse error.
       if (next_pidx >= plen) { return false; }
-      pchar      = umbra::Utf8::readCodePoint(&pdata[next_pidx], pdata + plen);
+      pchar      = dummy::Utf8::readCodePoint(&pdata[next_pidx], pdata + plen);
       pidx       = next_pidx;
       is_literal = true;
     }
@@ -71,13 +71,13 @@ inline auto NljRecursiveMatch(const char *sdata, size_t slen, const char *pdata,
     } else if (!is_literal && pchar.codePoint == Tokenizer::PERCENTAGE) {
       while (pidx < plen && pchar.codePoint == Tokenizer::PERCENTAGE) {
         pidx  = pchar.next - pdata;
-        pchar = umbra::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
+        pchar = dummy::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
       }
       if (pidx == plen) { return true; }
       for (; sidx < slen;) {
         if (NljRecursiveMatch(sdata + sidx, slen - sidx, pdata + pidx, plen - pidx, esc)) { return true; }
         sidx  = schar.next - sdata;
-        schar = umbra::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
+        schar = dummy::Utf8::readCodePoint(&sdata[sidx], sdata + slen);
       }
       return false;
     } else if (pchar.codePoint == schar.codePoint) {
@@ -95,7 +95,7 @@ inline auto NljRecursiveMatch(const char *sdata, size_t slen, const char *pdata,
   // landed on the NUL terminator and was both in bounds and never equal to
   // `%`. It was harmless and it did not have to be.
   while (pidx < plen) {
-    auto pchar = umbra::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
+    auto pchar = dummy::Utf8::readCodePoint(&pdata[pidx], pdata + plen);
     if (esc != 0 && pchar.codePoint == esc) { return false; }
     if (pchar.codePoint != Tokenizer::PERCENTAGE) { return false; }
     pidx = pchar.next - pdata;

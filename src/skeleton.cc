@@ -60,7 +60,7 @@ auto Skeleton::SpecialMatchEmptyPattern(const char *p, u32 plen, const char *s, 
   // Count code points in text; each `_` matches exactly one code point
   auto no_cp = 0UL;
   for (auto ptr = s; ptr < s + slen;) {
-    auto next = umbra::Utf8::readCodePoint(ptr, s + slen);
+    auto next = dummy::Utf8::readCodePoint(ptr, s + slen);
     no_cp++;
     ptr = next.next;
   }
@@ -83,7 +83,7 @@ static auto Utf8Advance(const char *text, u64 text_length, u64 from, u32 count) 
   auto cur = from;
   for (auto idx = 0U; idx < count; idx++) {
     if (cur >= text_length) { return std::nullopt; }
-    const auto next = umbra::Utf8::readCodePoint(text + cur, text + text_length);
+    const auto next = dummy::Utf8::readCodePoint(text + cur, text + text_length);
     cur += static_cast<u64>(next.next - (text + cur));
   }
   return cur;

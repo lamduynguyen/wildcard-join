@@ -189,7 +189,7 @@ inline auto FromDirectory(const std::filesystem::path &dir) -> Corpus {
     c.ilike  = (op == "ILIKE");
     c.escape = JsonField(doc, "escape_char");
     if (!c.escape.empty()) {
-      c.esc_cp = umbra::Utf8::readCodePoint(c.escape.data(), c.escape.data() + c.escape.size()).codePoint;
+      c.esc_cp = dummy::Utf8::readCodePoint(c.escape.data(), c.escape.data() + c.escape.size()).codePoint;
     }
   }
 

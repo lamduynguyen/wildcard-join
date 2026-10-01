@@ -64,7 +64,7 @@ class Tree {
     std::vector<bool> isEndCodePoint(keywordLen + mustAppendNull + 1, true);
     const char *end = keyword + keywordLen + mustAppendNull;
     for (auto ptr = keyword; ptr < end;) {
-      auto result = umbra::Utf8::readCodePoint(ptr, end);
+      auto result = dummy::Utf8::readCodePoint(ptr, end);
       for (const char *b = ptr; b < result.next - 1; ++b) { isEndCodePoint[b - keyword + 1] = false; }
       ptr = result.next;
     }

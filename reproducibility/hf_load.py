@@ -4,7 +4,7 @@
 fetch_dataset.sh is the supported path and this is not a replacement for it.
 This exists because the obvious thing to type does not work:
 
-    load_dataset("lamduynguyen/hackernews")
+    load_dataset("ANONYMIZED")
 
     DatasetGenerationCastError: An error occurred while generating the dataset
     All the data files must have the same columns, but at some point there are
@@ -36,7 +36,7 @@ Needs `pip install datasets`. Exits non zero if anything does not match.
 import argparse
 import sys
 
-REPO = "lamduynguyen/hackernews"
+REPO = "ANONYMIZED"
 
 # The commit the numbers in the paper were produced against, the same value
 # fetch_dataset.sh pins. A bare repository name refers to a moving branch and

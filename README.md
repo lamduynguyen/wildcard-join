@@ -52,7 +52,7 @@ cd reproducibility && ./fetch_dataset.sh
 ```
 
 Downloads the three CSV files from
-https://huggingface.co/datasets/lamduynguyen/hackernews at a pinned revision, checks each against a SHA256 and counts the rows. 
+`ANONYMIZED` at a pinned revision, checks each against a SHA256 and counts the rows. 
 `reproducibility/README.md` has the load instructions and what the queries do.
 
 ## Licence and citation

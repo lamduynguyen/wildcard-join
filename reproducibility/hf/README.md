@@ -62,9 +62,9 @@ patterns over hostnames.
 ```python
 from datasets import load_dataset
 
-hn     = load_dataset("lamduynguyen/hackernews", "hackernews", split="train")
-blocks = load_dataset("lamduynguyen/hackernews", "blocklists", split="train")
-topics = load_dataset("lamduynguyen/hackernews", "topics", split="train")
+hn     = load_dataset("ANONYMIZED", "hackernews", split="train")
+blocks = load_dataset("ANONYMIZED", "blocklists", split="train")
+topics = load_dataset("ANONYMIZED", "topics", split="train")
 ```
 
 Pin a revision if you are reproducing published numbers. The main branch moves;
@@ -72,7 +72,7 @@ a bare repository name does not identify the data anyone else measured.
 
 ```python
 REV = "87f6bf9adb6e6fb41e7591a0d83787487e7e7fb3"
-hn = load_dataset("lamduynguyen/hackernews", "hackernews", revision=REV, split="train")
+hn = load_dataset("ANONYMIZED", "hackernews", revision=REV, split="train")
 ```
 
 `text` has embedded newlines inside quoted fields, so `wc -l` does not count

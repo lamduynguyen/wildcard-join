@@ -1,8 +1,13 @@
 # HackerNews benchmark
 
 The evaluation workload. Wildcard filters and wildcard joins over the
-HackerNews corpus, run against DuckDB and against Umbra with and without the
-technique in the paper.
+HackerNews corpus, run against DuckDB and Umbra.
+
+## Anonymization Disclaimer
+
+As the dataset is hosted under the name of one of the authors, the anonymized 
+version of this repository does not include a working download script.
+
 
 ## Dataset
 
@@ -43,7 +48,7 @@ regardless, the row counts are there so a human can see the shape is right.
 this. The `datasets` library is not, and the obvious call fails:
 
 ```
->>> load_dataset("lamduynguyen/hackernews")
+>>> load_dataset("ANONYMIZED")
 DatasetGenerationCastError: An error occurred while generating the dataset
 All the data files must have the same columns, but at some point there are 13
 new columns ({'by', 'id', 'title', ...}) and 3 missing columns ({'block_id',
@@ -61,7 +66,7 @@ Two ways out, and they are not alternatives, the first is the actual fix:
 
 `hf/README.md` here is a dataset card that declares one configuration per file.
 Uploading it to the hub repository fixes the viewer and makes `load_dataset`
-work for everybody, at which point `load_dataset("lamduynguyen/hackernews",
+work for everybody, at which point `load_dataset("ANONYMIZED",
 "blocklists")` does what you would expect. It has to be applied on the hub, so
 it cannot be fixed from this repository alone, and it is checked in here so
 that whoever has write access can apply it verbatim rather than reinvent it.
@@ -69,7 +74,7 @@ that whoever has write access can apply it verbatim rather than reinvent it.
 Until that lands, name the file explicitly and the glob never happens:
 
 ```python
-load_dataset("lamduynguyen/hackernews",
+load_dataset("ANONYMIZED",
              revision="87f6bf9adb6e6fb41e7591a0d83787487e7e7fb3",
              data_files={"train": "blocklists.csv"},
              split="train")

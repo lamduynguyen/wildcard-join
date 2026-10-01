@@ -20,7 +20,7 @@
 
 set -euo pipefail
 
-HF_REPO="lamduynguyen/hackernews"
+HF_REPO="ANONYMIZED"
 HF_REVISION="87f6bf9adb6e6fb41e7591a0d83787487e7e7fb3"
 
 # sha256, expected byte size, expected data rows, filename. The row counts are

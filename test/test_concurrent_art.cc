@@ -62,7 +62,7 @@ auto FindLiteralId(const AhoCorasick &ac, const std::string &key) -> std::option
   const auto *cur = key.data();
   const auto *end = key.data() + key.size();
   while (cur < end) {
-    const auto info   = umbra::Utf8::readCodePoint(cur, end);
+    const auto info   = dummy::Utf8::readCodePoint(cur, end);
     const auto cp_len = static_cast<u8>(info.next - cur);
     node              = AhoCorasick::VisitCodePoint(node, cur, cp_len);
     if (node == nullptr) { return std::nullopt; }

@@ -103,7 +103,6 @@ Checks: >
 #
 #   common/flat_map.h    ankerl::unordered_dense 4.8.1, vendored
 #   common/perf_event.h  Viktor Leis's perf wrapper, vendored
-#   common/utf8.h        carries an Umbra copyright, see issue #7
 #   third_party/         croaring
 #
 # An allow list and not a deny list, because 18.1.8 has no

@@ -125,9 +125,6 @@ of magnitude and not as a measurement:
 | join2 | 60.6s | 50 |
 | join3 | 129.0s | 50 |
 
-Umbra numbers are not here because `bin/umbraOurs` and `bin/umbraNaive` do not
-currently run on Ubuntu 24.04. See `../docs/umbra-binaries.md` and issue #3.
-
 ## What is still missing
 
 There is no `run_all.sh`, so there is no single command from a clean clone to

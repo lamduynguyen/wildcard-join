@@ -25,8 +25,8 @@ CLANG_FORMAT="${CLANG_FORMAT:-clang-format}"
 # Three headers under src/include/common are vendored too, and reformatting a
 # vendored file is worse than leaving it alone: it makes the next diff against
 # upstream unreadable for no benefit. flat_map.h is ankerl::unordered_dense,
-# perf_event.h carries a 2018 Viktor Leis copyright, and utf8.h carries an
-# Umbra one. None of the three is in THIRD_PARTY_LICENSES.md yet, which is its
+# perf_event.h carries a 2018 Viktor Leis copyright
+# None of the three is in THIRD_PARTY_LICENSES.md yet, which is its
 # own problem and is filed separately.
 #
 # A while read loop and not mapfile, because macOS still ships bash 3.2 and

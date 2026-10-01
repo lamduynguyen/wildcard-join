@@ -22,16 +22,14 @@
 # upstream single header amalgamation, so it is already pinned by being
 # checked in, and its version is the ROARING_VERSION define in roaring.h.
 #
-# DuckDB is not here either. It is not a build dependency of this repo. It
-# appears as a prebuilt binary in bin/, and what that binary is and where it
-# came from is in docs/umbra-binaries.md.
+# DuckDB is not here either. It is not a build dependency of this repo.
 
 include(FetchContent)
 
 option(USE_SYSTEM_DEPS "Resolve fmt, TBB and GoogleTest with find_package instead of the pinned versions" OFF)
 
-set(WJ_FMT_VERSION "11.0.2")
-set(WJ_FMT_SHA256 "6cb1e6d37bdcb756dbbe59be438790db409cdb4868c66e888d5df9f13f7c027f")
+set(WJ_FMT_VERSION "11.2.0")
+set(WJ_FMT_SHA256 "bc23066d87ab3168f27cef3e97d545fa63314f5c79df5ea444d41d56f962c6af")
 set(WJ_TBB_VERSION "2021.13.0")
 set(WJ_TBB_SHA256 "3ad5dd08954b39d113dc5b3f8a8dc6dc1fd5250032b7c491eb07aed5c94133e1")
 set(WJ_GTEST_VERSION "1.15.2")

@@ -6,14 +6,30 @@ Code, data and binaries for the paper "Teach Your Database to LIKE Strings via E
 
 You need an x86-64 Linux machine with Docker, 16 GB of memory and 15 GB of free disk.
 
+### With the pre-built image
+
+If you have the file `wildcard-join-artifact.tar.zst`, this is all you need. The image already contains the code, the binaries and the dataset, so nothing is downloaded.
+
 ```
-./reproduce.sh --quick     # the five queries, once each: about 30 minutes
-./reproduce.sh             # everything, as in the paper: about RUNTIME_FULL
+zstd -dc wildcard-join-artifact.tar.zst | docker load
+mkdir -p out work
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD/work:/work" -v "$PWD/out:/out" \
+  wildcard-join-artifact run_all.sh --quick
 ```
 
-The first run builds the container image, which takes about 15 minutes and downloads the 1.5 GB dataset. If you were given the image as a file, put `wildcard-join-artifact.tar.zst` next to this README and it is loaded instead. After that, nothing needs the network.
+`--quick` runs the five queries once each, which takes about 30 minutes. Leave it out to run everything as in the paper, which takes about RUNTIME_FULL. `run_all.sh --help` lists the other options.
 
-When it finishes it prints a summary, and everything is in `out/`. A second run reuses the loaded databases in `work/`.
+### From this repository
+
+```
+./reproduce.sh --quick     # the five queries, once each
+./reproduce.sh             # everything, as in the paper
+```
+
+This does the same as above. It uses `wildcard-join-artifact.tar.zst` if that file is next to this README, and otherwise builds the image first, which takes about 15 minutes and downloads the 1.5 GB dataset.
+
+Either way, the run prints a summary at the end and puts everything in `out/`. A second run reuses the loaded databases in `work/`.
 
 ## Read the results
 

@@ -17,11 +17,17 @@
 #
 # Needs curl and one of sha256sum or shasum. Downloads about 1.5 GB, so make
 # sure there is 2 GB free before starting.
+#
+# DATASET_BASE_URL overrides where the files come from: each file is fetched
+# from "$DATASET_BASE_URL/<name>". Any mirror works, the SHA256 check below is
+# what makes the data trustworthy, not the host. The docker image in docker/
+# already contains the verified files and does not need this script.
 
 set -euo pipefail
 
 HF_REPO="lamduynguyen/hackernews"
 HF_REVISION="87f6bf9adb6e6fb41e7591a0d83787487e7e7fb3"
+BASE_URL="${DATASET_BASE_URL:-https://huggingface.co/datasets/$HF_REPO/resolve/$HF_REVISION}"
 
 # sha256, expected byte size, expected data rows, filename. The row counts are
 # data rows and do not include the header line. They are not a substitute for
@@ -41,7 +47,7 @@ for arg in "$@"; do
   case "$arg" in
     --verify) MODE="verify" ;;
     --force)  MODE="force" ;;
-    -h|--help) sed -n '2,22p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help) sed -n '2,27p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
@@ -63,8 +69,7 @@ size_of() {
 
 mkdir -p "$DEST"
 
-echo "repo     $HF_REPO"
-echo "revision $HF_REVISION"
+echo "source   $BASE_URL"
 echo "dest     $DEST"
 echo
 
@@ -86,7 +91,7 @@ for entry in "${FILES[@]}"; do
       failed=1
       continue
     fi
-    url="https://huggingface.co/datasets/$HF_REPO/resolve/$HF_REVISION/$name"
+    url="$BASE_URL/$name"
     echo "$name: downloading"
     # --fail so an HTML error page does not land on disk pretending to be a
     # CSV, -L because the LFS backed file redirects to a CDN.

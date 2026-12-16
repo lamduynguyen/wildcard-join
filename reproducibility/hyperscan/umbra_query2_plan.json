@@ -1,0 +1,719 @@
+{
+  "plan": {
+    "operator": "sort",
+    "physicalOperator": "sort",
+    "cardinality": 1,
+    "operatorId": 1,
+    "sourceLocation": {
+      "startLine": 19,
+      "startColumn": 10,
+      "endLine": 19,
+      "endColumn": 20
+    },
+    "input": {
+      "operator": "join",
+      "physicalOperator": "wildcardjoin",
+      "cardinality": 100,
+      "operatorId": 2,
+      "left": {
+        "operator": "tablescan",
+        "physicalOperator": "tablescan",
+        "cardinality": 1000,
+        "operatorId": 3,
+        "sourceLocation": {
+          "startLine": 10,
+          "startColumn": 6,
+          "endLine": 10,
+          "endColumn": 12
+        },
+        "attributes": [
+          {
+            "name": "topic_id",
+            "iu": "v"
+          },
+          {
+            "name": "pattern",
+            "iu": "v2"
+          }
+        ],
+        "restrictions": [],
+        "residuals": [],
+        "tid": "tid",
+        "tableoid": "tableoid",
+        "rowstate": "rowstate",
+        "schema": "public",
+        "table": {
+          "type": "table",
+          "id": 3
+        },
+        "tableSize": 1000,
+        "tablename": "topics"
+      },
+      "right": {
+        "operator": "join",
+        "physicalOperator": "wildcardjoin",
+        "cardinality": 1,
+        "operatorId": 4,
+        "left": {
+          "operator": "groupby",
+          "physicalOperator": "groupby",
+          "cardinality": 900,
+          "operatorId": 5,
+          "input": {
+            "operator": "tablescan",
+            "physicalOperator": "tablescan",
+            "cardinality": 1000,
+            "operatorId": 6,
+            "sourceLocation": {
+              "startLine": 16,
+              "startColumn": 10,
+              "endLine": 16,
+              "endColumn": 20
+            },
+            "attributes": [
+              {
+                "name": "block_id",
+                "iu": "v6"
+              },
+              {
+                "name": "host_pattern",
+                "iu": "v7"
+              },
+              {
+                "name": "category",
+                "iu": "v8"
+              }
+            ],
+            "restrictions": [],
+            "residuals": [],
+            "tid": "tid9",
+            "tableoid": "tableoid10",
+            "rowstate": "rowstate11",
+            "schema": "public",
+            "table": {
+              "type": "table",
+              "id": 1
+            },
+            "tableSize": 1000,
+            "tablename": "blocklists"
+          },
+          "values": [
+            {
+              "expression": "iuref",
+              "id": 16,
+              "sourceLocation": {
+                "startLine": 17,
+                "startColumn": 23,
+                "endLine": 17,
+                "endColumn": 37
+              },
+              "iu": "v7"
+            }
+          ],
+          "key": [
+            {
+              "arg": 0,
+              "iu": "v12",
+              "collate": ""
+            }
+          ],
+          "groupingmode": "regular",
+          "aggregates": [],
+          "orders": [],
+          "groupingsets": [],
+          "sortlimitorder": []
+        },
+        "right": {
+          "operator": "tablescan",
+          "physicalOperator": "tablescan",
+          "cardinality": 333995,
+          "operatorId": 7,
+          "sourceLocation": {
+            "startLine": 9,
+            "startColumn": 6,
+            "endLine": 9,
+            "endColumn": 16
+          },
+          "attributes": [
+            {
+              "name": "id",
+              "iu": "v13"
+            },
+            {
+              "name": "deleted",
+              "iu": "v14",
+              "nullable": true
+            },
+            {
+              "name": "type",
+              "iu": "v15"
+            },
+            {
+              "name": "by",
+              "iu": "v16"
+            },
+            {
+              "name": "time",
+              "iu": "v17"
+            },
+            {
+              "name": "text",
+              "iu": "v18"
+            },
+            {
+              "name": "dead",
+              "iu": "v19"
+            },
+            {
+              "name": "parent",
+              "iu": "v20"
+            },
+            {
+              "name": "poll",
+              "iu": "v21"
+            },
+            {
+              "name": "url",
+              "iu": "v22"
+            },
+            {
+              "name": "score",
+              "iu": "v23"
+            },
+            {
+              "name": "title",
+              "iu": "v24"
+            },
+            {
+              "name": "descendants",
+              "iu": "v25"
+            }
+          ],
+          "restrictions": [
+            {
+              "attribute": 1,
+              "mode": "=",
+              "value": {
+                "expression": "const",
+                "id": 13,
+                "value": {
+                  "type": {
+                    "type": "smallint"
+                  },
+                  "value": 0
+                }
+              },
+              "estimatedSelectivity": 0.9980468247458119,
+              "collate": ""
+            },
+            {
+              "attribute": 2,
+              "mode": "expression",
+              "value": {
+                "expression": "in",
+                "id": 39,
+                "input": [
+                  {
+                    "expression": "iuref",
+                    "id": 7,
+                    "sourceLocation": {
+                      "startLine": 12,
+                      "startColumn": 7,
+                      "endLine": 12,
+                      "endColumn": 13
+                    },
+                    "iu": "v15"
+                  }
+                ],
+                "values": [
+                  {
+                    "type": {
+                      "type": "smallint"
+                    },
+                    "value": 1
+                  },
+                  {
+                    "type": {
+                      "type": "smallint"
+                    },
+                    "value": 5
+                  }
+                ],
+                "collates": [
+                  ""
+                ]
+              },
+              "estimatedSelectivity": 0.08593739547128876,
+              "collate": ""
+            }
+          ],
+          "residuals": [],
+          "tid": "tid26",
+          "tableoid": "tableoid27",
+          "rowstate": "rowstate28",
+          "schema": "public",
+          "table": {
+            "type": "table",
+            "id": 0
+          },
+          "tableSize": 3886492,
+          "tablename": "hackernews"
+        },
+        "condition": {
+          "expression": "like",
+          "id": 18,
+          "sourceLocation": {
+            "startLine": 17,
+            "startColumn": 11,
+            "endLine": 17,
+            "endColumn": 37
+          },
+          "input": [
+            {
+              "expression": "iuref",
+              "id": 15,
+              "sourceLocation": {
+                "startLine": 17,
+                "startColumn": 11,
+                "endLine": 17,
+                "endColumn": 17
+              },
+              "iu": "v18"
+            },
+            {
+              "expression": "iuref",
+              "id": 44,
+              "iu": "v12"
+            },
+            {
+              "expression": "const",
+              "id": 17,
+              "value": {
+                "type": {
+                  "type": "text"
+                },
+                "value": "\\"
+              }
+            }
+          ],
+          "collate": ""
+        },
+        "type": "rightanti",
+        "forcedestimate": 1
+      },
+      "condition": {
+        "expression": "like",
+        "id": 4,
+        "sourceLocation": {
+          "startLine": 11,
+          "startColumn": 6,
+          "endLine": 11,
+          "endColumn": 28
+        },
+        "input": [
+          {
+            "expression": "iuref",
+            "id": 1,
+            "sourceLocation": {
+              "startLine": 11,
+              "startColumn": 6,
+              "endLine": 11,
+              "endColumn": 13
+            },
+            "iu": "v24"
+          },
+          {
+            "expression": "iuref",
+            "id": 2,
+            "sourceLocation": {
+              "startLine": 11,
+              "startColumn": 19,
+              "endLine": 11,
+              "endColumn": 28
+            },
+            "iu": "v2"
+          },
+          {
+            "expression": "const",
+            "id": 3,
+            "value": {
+              "type": {
+                "type": "text"
+              },
+              "value": "\\"
+            }
+          }
+        ],
+        "collate": ""
+      },
+      "type": "inner",
+      "forcedestimate": 100
+    },
+    "order": [
+      {
+        "value": {
+          "expression": "iuref",
+          "id": 31,
+          "iu": "v23"
+        },
+        "collate": "",
+        "descending": true
+      }
+    ]
+  },
+  "ius": [
+    {
+      "iu": "v13",
+      "type": {
+        "type": "integer"
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v14",
+      "type": {
+        "type": "smallint"
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v15",
+      "type": {
+        "type": "smallint",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v16",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v17",
+      "type": {
+        "type": "timestamp",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v18",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v19",
+      "type": {
+        "type": "smallint",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v20",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v21",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v22",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v23",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v24",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v25",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "tid26",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid27",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate28",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 10,
+        "startColumn": 6,
+        "endLine": 10,
+        "endColumn": 12
+      }
+    },
+    {
+      "iu": "v2",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 10,
+        "startColumn": 6,
+        "endLine": 10,
+        "endColumn": 12
+      }
+    },
+    {
+      "iu": "tid",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v6",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 16,
+        "startColumn": 10,
+        "endLine": 16,
+        "endColumn": 20
+      }
+    },
+    {
+      "iu": "v7",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 16,
+        "startColumn": 10,
+        "endLine": 16,
+        "endColumn": 20
+      }
+    },
+    {
+      "iu": "v8",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 16,
+        "startColumn": 10,
+        "endLine": 16,
+        "endColumn": 20
+      }
+    },
+    {
+      "iu": "tid9",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid10",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate11",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v12",
+      "type": {
+        "type": "text",
+        "nullable": true
+      }
+    }
+  ],
+  "output": [
+    {
+      "name": "topic_id",
+      "iu": {
+        "expression": "iuref",
+        "id": 32,
+        "iu": "v"
+      }
+    },
+    {
+      "name": "story_id",
+      "iu": {
+        "expression": "iuref",
+        "id": 33,
+        "iu": "v13"
+      }
+    },
+    {
+      "name": "author",
+      "iu": {
+        "expression": "iuref",
+        "id": 34,
+        "iu": "v16"
+      }
+    },
+    {
+      "name": "title",
+      "iu": {
+        "expression": "iuref",
+        "id": 35,
+        "iu": "v24"
+      }
+    },
+    {
+      "name": "url",
+      "iu": {
+        "expression": "iuref",
+        "id": 36,
+        "iu": "v22"
+      }
+    },
+    {
+      "name": "text",
+      "iu": {
+        "expression": "iuref",
+        "id": 37,
+        "iu": "v18"
+      }
+    },
+    {
+      "name": "score",
+      "iu": {
+        "expression": "iuref",
+        "id": 38,
+        "iu": "v23"
+      }
+    }
+  ],
+  "type": "select",
+  "query": true
+}

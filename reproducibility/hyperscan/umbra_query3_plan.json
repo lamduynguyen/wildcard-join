@@ -1,0 +1,1192 @@
+{
+  "plan": {
+    "operator": "sort",
+    "physicalOperator": "sort",
+    "cardinality": 1000,
+    "operatorId": 1,
+    "sourceLocation": {
+      "startLine": 16,
+      "startColumn": 10,
+      "endLine": 16,
+      "endColumn": 32
+    },
+    "input": {
+      "operator": "select",
+      "physicalOperator": "select",
+      "cardinality": 1000,
+      "operatorId": 2,
+      "sourceLocation": {
+        "startLine": 15,
+        "startColumn": 8,
+        "endLine": 15,
+        "endColumn": 33
+      },
+      "input": {
+        "operator": "groupby",
+        "physicalOperator": "groupby",
+        "cardinality": 1000,
+        "operatorId": 3,
+        "sourceLocation": {
+          "startLine": 14,
+          "startColumn": 1,
+          "endLine": 14,
+          "endColumn": 31
+        },
+        "input": {
+          "operator": "join",
+          "physicalOperator": "wildcardjoin",
+          "cardinality": 30431377,
+          "operatorId": 4,
+          "left": {
+            "operator": "tablescan",
+            "physicalOperator": "tablescan",
+            "cardinality": 1000,
+            "operatorId": 5,
+            "sourceLocation": {
+              "startLine": 9,
+              "startColumn": 6,
+              "endLine": 9,
+              "endColumn": 12
+            },
+            "attributes": [
+              {
+                "name": "topic_id",
+                "iu": "v"
+              },
+              {
+                "name": "pattern",
+                "iu": "v2"
+              }
+            ],
+            "restrictions": [],
+            "residuals": [],
+            "tid": "tid",
+            "tableoid": "tableoid",
+            "rowstate": "rowstate",
+            "schema": "public",
+            "table": {
+              "type": "table",
+              "id": 3
+            },
+            "tableSize": 1000,
+            "tablename": "topics"
+          },
+          "right": {
+            "operator": "join",
+            "physicalOperator": "hashjoin",
+            "cardinality": 304314,
+            "operatorId": 6,
+            "left": {
+              "operator": "tablescan",
+              "physicalOperator": "tablescan",
+              "cardinality": 333995,
+              "operatorId": 7,
+              "sourceLocation": {
+                "startLine": 7,
+                "startColumn": 6,
+                "endLine": 7,
+                "endColumn": 16
+              },
+              "attributes": [
+                {
+                  "name": "id",
+                  "iu": "v6"
+                },
+                {
+                  "name": "deleted",
+                  "iu": "v7",
+                  "nullable": true
+                },
+                {
+                  "name": "type",
+                  "iu": "v8"
+                },
+                {
+                  "name": "by",
+                  "iu": "v9"
+                },
+                {
+                  "name": "time",
+                  "iu": "v10"
+                },
+                {
+                  "name": "text",
+                  "iu": "v11"
+                },
+                {
+                  "name": "dead",
+                  "iu": "v12"
+                },
+                {
+                  "name": "parent",
+                  "iu": "v13"
+                },
+                {
+                  "name": "poll",
+                  "iu": "v14"
+                },
+                {
+                  "name": "url",
+                  "iu": "v15"
+                },
+                {
+                  "name": "score",
+                  "iu": "v16"
+                },
+                {
+                  "name": "title",
+                  "iu": "v17"
+                },
+                {
+                  "name": "descendants",
+                  "iu": "v18"
+                }
+              ],
+              "restrictions": [
+                {
+                  "attribute": 1,
+                  "mode": "=",
+                  "value": {
+                    "expression": "const",
+                    "id": 25,
+                    "value": {
+                      "type": {
+                        "type": "smallint"
+                      },
+                      "value": 0
+                    }
+                  },
+                  "estimatedSelectivity": 0.9980468247458119,
+                  "collate": ""
+                },
+                {
+                  "attribute": 2,
+                  "mode": "expression",
+                  "value": {
+                    "expression": "in",
+                    "id": 52,
+                    "input": [
+                      {
+                        "expression": "iuref",
+                        "id": 15,
+                        "sourceLocation": {
+                          "startLine": 10,
+                          "startColumn": 7,
+                          "endLine": 10,
+                          "endColumn": 13
+                        },
+                        "iu": "v8"
+                      }
+                    ],
+                    "values": [
+                      {
+                        "type": {
+                          "type": "smallint"
+                        },
+                        "value": 1
+                      },
+                      {
+                        "type": {
+                          "type": "smallint"
+                        },
+                        "value": 5
+                      }
+                    ],
+                    "collates": [
+                      ""
+                    ]
+                  },
+                  "estimatedSelectivity": 0.08593739547128876,
+                  "collate": ""
+                }
+              ],
+              "residuals": [],
+              "tid": "tid19",
+              "tableoid": "tableoid20",
+              "rowstate": "rowstate21",
+              "schema": "public",
+              "table": {
+                "type": "table",
+                "id": 0
+              },
+              "tableSize": 3886492,
+              "tablename": "hackernews"
+            },
+            "right": {
+              "operator": "tablescan",
+              "physicalOperator": "tablescan",
+              "cardinality": 3541110,
+              "operatorId": 8,
+              "sourceLocation": {
+                "startLine": 8,
+                "startColumn": 6,
+                "endLine": 8,
+                "endColumn": 16
+              },
+              "attributes": [
+                {
+                  "name": "id",
+                  "iu": "v22"
+                },
+                {
+                  "name": "deleted",
+                  "iu": "v23",
+                  "nullable": true
+                },
+                {
+                  "name": "type",
+                  "iu": "v24",
+                  "nullable": true
+                },
+                {
+                  "name": "by",
+                  "iu": "v25"
+                },
+                {
+                  "name": "time",
+                  "iu": "v26"
+                },
+                {
+                  "name": "text",
+                  "iu": "v27"
+                },
+                {
+                  "name": "dead",
+                  "iu": "v28"
+                },
+                {
+                  "name": "parent",
+                  "iu": "v29",
+                  "nullable": true
+                },
+                {
+                  "name": "poll",
+                  "iu": "v30"
+                },
+                {
+                  "name": "url",
+                  "iu": "v31"
+                },
+                {
+                  "name": "score",
+                  "iu": "v32"
+                },
+                {
+                  "name": "title",
+                  "iu": "v33"
+                },
+                {
+                  "name": "descendants",
+                  "iu": "v34"
+                }
+              ],
+              "restrictions": [
+                {
+                  "attribute": 7,
+                  "mode": "joinfilter",
+                  "value": {
+                    "expression": "const",
+                    "id": 69,
+                    "value": {
+                      "type": {
+                        "type": "bool"
+                      },
+                      "value": false
+                    }
+                  },
+                  "upper": {
+                    "expression": "const",
+                    "id": 70,
+                    "value": {
+                      "type": {
+                        "type": "bool"
+                      },
+                      "value": false
+                    }
+                  },
+                  "op": 6,
+                  "estimatedSelectivity": 0.13593739547128875,
+                  "collate": ""
+                },
+                {
+                  "attribute": 2,
+                  "mode": "=",
+                  "value": {
+                    "expression": "const",
+                    "id": 21,
+                    "value": {
+                      "type": {
+                        "type": "smallint"
+                      },
+                      "value": 2
+                    }
+                  },
+                  "estimatedSelectivity": 0.9130858882508956,
+                  "collate": ""
+                },
+                {
+                  "attribute": 1,
+                  "mode": "=",
+                  "value": {
+                    "expression": "const",
+                    "id": 29,
+                    "value": {
+                      "type": {
+                        "type": "smallint"
+                      },
+                      "value": 0
+                    }
+                  },
+                  "estimatedSelectivity": 0.9980468247458119,
+                  "collate": ""
+                },
+                {
+                  "attribute": 7,
+                  "mode": "isnotnull",
+                  "estimatedSelectivity": 1,
+                  "collate": ""
+                }
+              ],
+              "residuals": [],
+              "tid": "tid35",
+              "tableoid": "tableoid36",
+              "rowstate": "rowstate37",
+              "schema": "public",
+              "table": {
+                "type": "table",
+                "id": 0
+              },
+              "tableSize": 3886492,
+              "tablename": "hackernews"
+            },
+            "condition": {
+              "expression": "compare",
+              "id": 3,
+              "sourceLocation": {
+                "startLine": 8,
+                "startColumn": 22,
+                "endLine": 8,
+                "endColumn": 37
+              },
+              "left": {
+                "expression": "iuref",
+                "id": 1,
+                "sourceLocation": {
+                  "startLine": 8,
+                  "startColumn": 22,
+                  "endLine": 8,
+                  "endColumn": 30
+                },
+                "iu": "v29"
+              },
+              "right": {
+                "expression": "iuref",
+                "id": 2,
+                "sourceLocation": {
+                  "startLine": 8,
+                  "startColumn": 33,
+                  "endLine": 8,
+                  "endColumn": 37
+                },
+                "iu": "v6"
+              },
+              "direction": "=",
+              "collate": ""
+            },
+            "type": "inner",
+            "filter": true,
+            "forcedestimate": 304313.7704773354
+          },
+          "condition": {
+            "expression": "and",
+            "id": 68,
+            "input": [
+              {
+                "expression": "like",
+                "id": 7,
+                "sourceLocation": {
+                  "startLine": 9,
+                  "startColumn": 18,
+                  "endLine": 9,
+                  "endColumn": 40
+                },
+                "input": [
+                  {
+                    "expression": "iuref",
+                    "id": 4,
+                    "sourceLocation": {
+                      "startLine": 9,
+                      "startColumn": 18,
+                      "endLine": 9,
+                      "endColumn": 25
+                    },
+                    "iu": "v17"
+                  },
+                  {
+                    "expression": "iuref",
+                    "id": 5,
+                    "sourceLocation": {
+                      "startLine": 9,
+                      "startColumn": 31,
+                      "endLine": 9,
+                      "endColumn": 40
+                    },
+                    "iu": "v2"
+                  },
+                  {
+                    "expression": "const",
+                    "id": 6,
+                    "value": {
+                      "type": {
+                        "type": "text"
+                      },
+                      "value": "\\"
+                    }
+                  }
+                ],
+                "collate": ""
+              },
+              {
+                "expression": "like",
+                "id": 11,
+                "sourceLocation": {
+                  "startLine": 9,
+                  "startColumn": 45,
+                  "endLine": 9,
+                  "endColumn": 66
+                },
+                "input": [
+                  {
+                    "expression": "iuref",
+                    "id": 8,
+                    "sourceLocation": {
+                      "startLine": 9,
+                      "startColumn": 45,
+                      "endLine": 9,
+                      "endColumn": 51
+                    },
+                    "iu": "v27"
+                  },
+                  {
+                    "expression": "iuref",
+                    "id": 9,
+                    "sourceLocation": {
+                      "startLine": 9,
+                      "startColumn": 57,
+                      "endLine": 9,
+                      "endColumn": 66
+                    },
+                    "iu": "v2"
+                  },
+                  {
+                    "expression": "const",
+                    "id": 10,
+                    "value": {
+                      "type": {
+                        "type": "text"
+                      },
+                      "value": "\\"
+                    }
+                  }
+                ],
+                "collate": ""
+              }
+            ]
+          },
+          "type": "inner",
+          "forcedestimate": 30431377.047733534
+        },
+        "values": [
+          {
+            "expression": "iuref",
+            "id": 32,
+            "sourceLocation": {
+              "startLine": 14,
+              "startColumn": 10,
+              "endLine": 14,
+              "endColumn": 20
+            },
+            "iu": "v"
+          },
+          {
+            "expression": "iuref",
+            "id": 33,
+            "sourceLocation": {
+              "startLine": 14,
+              "startColumn": 22,
+              "endLine": 14,
+              "endColumn": 31
+            },
+            "iu": "v2"
+          },
+          {
+            "expression": "iuref",
+            "id": 34,
+            "sourceLocation": {
+              "startLine": 15,
+              "startColumn": 23,
+              "endLine": 15,
+              "endColumn": 27
+            },
+            "iu": "v22"
+          },
+          {
+            "expression": "iuref",
+            "id": 40,
+            "sourceLocation": {
+              "startLine": 4,
+              "startColumn": 20,
+              "endLine": 4,
+              "endColumn": 24
+            },
+            "iu": "v29"
+          },
+          {
+            "expression": "iuref",
+            "id": 42,
+            "sourceLocation": {
+              "startLine": 5,
+              "startColumn": 20,
+              "endLine": 5,
+              "endColumn": 24
+            },
+            "iu": "v22"
+          },
+          {
+            "expression": "iuref",
+            "id": 44,
+            "sourceLocation": {
+              "startLine": 6,
+              "startColumn": 20,
+              "endLine": 6,
+              "endColumn": 24
+            },
+            "iu": "v25"
+          }
+        ],
+        "key": [
+          {
+            "arg": 0,
+            "iu": "v38",
+            "collate": ""
+          },
+          {
+            "arg": 1,
+            "iu": "v39",
+            "collate": ""
+          }
+        ],
+        "groupingmode": "regular",
+        "aggregates": [
+          {
+            "op": "count",
+            "arg": 2,
+            "collate": "",
+            "iu": "v40",
+            "distinct": true
+          },
+          {
+            "op": "count",
+            "arg": 3,
+            "collate": "",
+            "iu": "v41",
+            "distinct": true
+          },
+          {
+            "op": "count",
+            "arg": 4,
+            "collate": "",
+            "iu": "v42",
+            "distinct": true
+          },
+          {
+            "op": "count",
+            "arg": 5,
+            "collate": "",
+            "iu": "v43",
+            "distinct": true
+          }
+        ],
+        "orders": [],
+        "groupingsets": [],
+        "sortlimitorder": []
+      },
+      "condition": {
+        "expression": "compare",
+        "id": 37,
+        "sourceLocation": {
+          "startLine": 15,
+          "startColumn": 8,
+          "endLine": 15,
+          "endColumn": 33
+        },
+        "left": {
+          "expression": "iuref",
+          "id": 35,
+          "sourceLocation": {
+            "startLine": 15,
+            "startColumn": 8,
+            "endLine": 15,
+            "endColumn": 28
+          },
+          "iu": "v40"
+        },
+        "right": {
+          "expression": "const",
+          "id": 36,
+          "sourceLocation": {
+            "startLine": 15,
+            "startColumn": 32,
+            "endLine": 15,
+            "endColumn": 33
+          },
+          "value": {
+            "type": {
+              "type": "bigint"
+            },
+            "value": 5
+          }
+        },
+        "direction": ">=",
+        "collate": ""
+      }
+    },
+    "order": [
+      {
+        "value": {
+          "expression": "iuref",
+          "id": 46,
+          "iu": "v42"
+        },
+        "collate": "",
+        "descending": true
+      }
+    ]
+  },
+  "ius": [
+    {
+      "iu": "v6",
+      "type": {
+        "type": "integer"
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v7",
+      "type": {
+        "type": "smallint"
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v8",
+      "type": {
+        "type": "smallint",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v9",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v10",
+      "type": {
+        "type": "timestamp",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v11",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v12",
+      "type": {
+        "type": "smallint",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v13",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v14",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v15",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v16",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v17",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v18",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 7,
+        "startColumn": 6,
+        "endLine": 7,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "tid19",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid20",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate21",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v22",
+      "type": {
+        "type": "integer"
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v23",
+      "type": {
+        "type": "smallint"
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v24",
+      "type": {
+        "type": "smallint"
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v25",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v26",
+      "type": {
+        "type": "timestamp",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v27",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v28",
+      "type": {
+        "type": "smallint",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v29",
+      "type": {
+        "type": "integer"
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v30",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v31",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v32",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v33",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "v34",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 8,
+        "startColumn": 6,
+        "endLine": 8,
+        "endColumn": 16
+      }
+    },
+    {
+      "iu": "tid35",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid36",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate37",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 12
+      }
+    },
+    {
+      "iu": "v2",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 9,
+        "startColumn": 6,
+        "endLine": 9,
+        "endColumn": 12
+      }
+    },
+    {
+      "iu": "tid",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "tableoid",
+      "type": {
+        "type": "integer"
+      }
+    },
+    {
+      "iu": "rowstate",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v38",
+      "type": {
+        "type": "integer",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 2,
+        "startColumn": 5,
+        "endLine": 2,
+        "endColumn": 15
+      }
+    },
+    {
+      "iu": "v39",
+      "type": {
+        "type": "text",
+        "nullable": true
+      },
+      "sourceLocation": {
+        "startLine": 3,
+        "startColumn": 5,
+        "endLine": 3,
+        "endColumn": 14
+      }
+    },
+    {
+      "iu": "v40",
+      "type": {
+        "type": "bigint"
+      }
+    },
+    {
+      "iu": "v41",
+      "type": {
+        "type": "bigint"
+      },
+      "sourceLocation": {
+        "startLine": 4,
+        "startColumn": 5,
+        "endLine": 4,
+        "endColumn": 25
+      }
+    },
+    {
+      "iu": "v42",
+      "type": {
+        "type": "bigint"
+      },
+      "sourceLocation": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 25
+      }
+    },
+    {
+      "iu": "v43",
+      "type": {
+        "type": "bigint"
+      },
+      "sourceLocation": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 25
+      }
+    }
+  ],
+  "output": [
+    {
+      "name": "topic_id",
+      "iu": {
+        "expression": "iuref",
+        "id": 47,
+        "iu": "v38"
+      }
+    },
+    {
+      "name": "pattern",
+      "iu": {
+        "expression": "iuref",
+        "id": 48,
+        "iu": "v39"
+      }
+    },
+    {
+      "name": "stories_mentioning_topic",
+      "iu": {
+        "expression": "iuref",
+        "id": 49,
+        "iu": "v41"
+      }
+    },
+    {
+      "name": "on_topic_comments",
+      "iu": {
+        "expression": "iuref",
+        "id": 50,
+        "iu": "v42"
+      }
+    },
+    {
+      "name": "unique_commenters",
+      "iu": {
+        "expression": "iuref",
+        "id": 51,
+        "iu": "v43"
+      }
+    }
+  ],
+  "type": "select",
+  "query": true
+}

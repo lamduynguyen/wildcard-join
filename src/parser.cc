@@ -153,7 +153,8 @@ void TextParserIterator::AppendResult(ART::N256 *leaf, size_t cp_len, OutputEmit
 void TextParserIterator::ProcessDelayedMatching() {
   while (queue.FrontReady(codepoint_idx)) {
     const auto &item = queue.Front();
-    instances[item.pattern_id].Upsert(text_offset - item.next_pattern_pos, item.prev_pattern_pos);
+    instances[item.pattern_id].FillSlot(item.slot_handle, text_offset - item.next_pattern_pos,
+                                        item.prev_pattern_pos);
     queue.Pop();
   }
 }

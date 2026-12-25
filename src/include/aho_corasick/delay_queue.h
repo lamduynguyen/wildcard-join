@@ -47,10 +47,12 @@ class DelayedMatchQueue {
   //       position after all skipped code points (underscores) for this literal.
   //       The queue will process matches once the parser reaches this code point index.
   //       This ensures that multi-byte Unicode characters are correctly handled on byte granularity.
-  inline void Schedule(u32 pattern_id, u64 ready_cp_idx, u32 next_patt_offset, u32 prev_patt_offset) {
+  inline void Schedule(u32 pattern_id, u64 ready_cp_idx, u32 next_patt_offset, u32 prev_patt_offset,
+                       u64 slot_handle) {
     queue_.emplace(DelayedMatch{.pattern_id       = pattern_id,
                                 .next_pattern_pos = next_patt_offset,
                                 .prev_pattern_pos = prev_patt_offset,
+                                .slot_handle      = slot_handle,
                                 .ready_cp_idx     = ready_cp_idx});
   }
 
@@ -85,6 +87,7 @@ class DelayedMatchQueue {
     u32 pattern_id;        // ID of the pattern this match belongs to
     u32 next_pattern_pos;  // Next literal start position in the pattern
     u32 prev_pattern_pos;  // Previous literal start position in the pattern
+    u64 slot_handle;       // Reserved FIFO slot holding this partial state
     u64 ready_cp_idx;      // Code point index when this match becomes ready
 
     // Comparison operator for priority queue (min-heap)

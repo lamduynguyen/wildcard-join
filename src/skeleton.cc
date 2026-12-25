@@ -240,6 +240,7 @@ auto Matcher::TryMatchingLiteral(const Skeleton &sket, const MatchingOutputType 
   // Validate positional fit:
   // - First literal -- anchored at text start (no prefix %), or freely placed (with prefix %)
   // - Non-first literal -- previous literal must exist at the exact expected gap (diff)
+  SlotHandle slot_handle = 0;
   if (segment.IsFirstLiteral(pat_pos)) {
     // The segment may begin no earlier than min_text_start_pos_, and its
     // leading underscores eat that many code points before the first literal
@@ -256,10 +257,16 @@ auto Matcher::TryMatchingLiteral(const Skeleton &sket, const MatchingOutputType 
       // prefix %, the rest have one by construction.
       return false;
     }
+    if (!segment.IsLastLiteral(pat_pos)) { slot_handle = ReserveSlot(); }
   } else {
     const auto diff = ac_match.text_start_pos - pat_pos;
-    if (!Contain(diff)) { return false; }
-    if (!segment.IsPreviousLiteral(GetAndRemove(diff), pat_pos)) { return false; }
+    u64 prev_pat_cursor = 0;
+    if (!Take(diff, slot_handle, prev_pat_cursor)) { return false; }
+    if (!segment.IsPreviousLiteral(static_cast<u16>(prev_pat_cursor), pat_pos)) {
+      RemoveSlot(slot_handle);
+      return false;
+    }
+    if (segment.IsLastLiteral(pat_pos)) { RemoveSlot(slot_handle); }
   }
 
   // Schedule the next literal's window if this is not the last literal in the segment.
@@ -268,7 +275,8 @@ auto Matcher::TryMatchingLiteral(const Skeleton &sket, const MatchingOutputType 
     const auto next_offset    = segment.GetNextLiteralOffset(pat_pos);
     const auto underscore_cnt = next_offset - pat_pos - ac_match.literal_len;
     assert(next_offset >= pat_pos + ac_match.literal_len);
-    delay_queue.Schedule(ac_match.pattern_index.pattern_id, underscore_cnt + curr_cp_index, next_offset, pat_pos);
+    delay_queue.Schedule(ac_match.pattern_index.pattern_id, underscore_cnt + curr_cp_index, next_offset, pat_pos,
+                         slot_handle);
   }
 
   return true;

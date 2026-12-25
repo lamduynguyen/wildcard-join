@@ -212,6 +212,37 @@ TEST(TestReuse, RandomizedRowOrderIndependence) {
   }
 }
 
+
+// Reusing an iterator across rows with eviction-heavy patterns must not let
+// leftover slots or delayed entries change later row results.
+TEST(TestReuse, EvictionHeavyPatternAcrossRows) {
+  const std::string a29(29, 'a');
+  const std::string e = "\xC3\xA9";           // é
+  const std::string emoji = "\xF0\x9F\x98\x80";  // 😀
+  const std::vector<std::string> patterns = {
+    "%a_aaaa_b",
+    "%a_" + a29 + "_b",
+    "%a_" + a29 + "_b%",
+    "%a_a_a_a_a_a_b%",
+    "%" + e + "_" + emoji + "_b%",
+    "%a_" + emoji + "_b%",
+  };
+  const std::vector<std::string> texts = {
+    std::string(11, 'a') + "b",
+    std::string(36, 'a') + "b",
+    std::string(38, 'a') + "b",
+    std::string(42, 'a') + "b",
+    std::string(48, 'a') + "b",
+    std::string(48, 'a'),
+    "b",
+    "ab",
+    e + "_" + emoji + "x" + emoji + "b",
+    emoji + "_" + e + "_a",
+    std::string(20, 'a') + e + "_" + emoji + "_b",
+  };
+  CheckReuse(patterns, texts);
+}
+
 auto main(int argc, char **argv) -> int {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

@@ -516,6 +516,79 @@ TEST(TestMatching, UnderscoreRegressions) {
   }
 }
 
+
+// Regression cases for keep-slot FIFO ordering. Advancing a partial match used
+// to remove its state and reinsert it as newest after the delayed underscore
+// window elapsed; that let stale states evict a live partial match below.
+TEST(TestMatching, FifoEvictionOrder) {
+  const std::string a29(29, 'a');
+  const std::string scaled = "%a_" + a29 + "_b";
+  const std::string scaledPercent = "%a_" + a29 + "_b%";
+  const std::string e = "\xC3\xA9";              // é
+  const std::string emoji = "\xF0\x9F\x98\x80";  // 😀
+  const std::string cjk = "\xE4\xB8\xAD";        // 中
+
+  auto matches = [](const std::string &text, const std::string &pattern) {
+    const std::vector<std::string> one = {pattern};
+    return static_cast<bool>(AhoCorasickMultiplePatterns(text.data(), text.size(), one, "")[0]);
+  };
+  auto checkAgainstReferences = [&](const std::string &text, const std::string &pattern) {
+    const bool nlj = NljRecursiveMatch(text.data(), text.size(), pattern.data(), pattern.size());
+    const bool greedy = GreedyMatching(text.data(), text.size(), pattern.data(), pattern.size());
+    EXPECT_EQ(nlj, greedy) << "references disagree for '" << pattern << "' on text length " << text.size();
+    EXPECT_EQ(matches(text, pattern), nlj)
+      << "Ahocorasick disagrees with references for '" << pattern << "' on text length " << text.size();
+  };
+
+  // The original reported shape.
+  EXPECT_TRUE(matches(std::string(11, 'a') + "b", "%a_aaaa_b"));
+  EXPECT_FALSE(matches(std::string(11, 'a'), "%a_aaaa_b"));
+  EXPECT_TRUE(matches("b" + std::string(11, 'a') + "b", "%a_aaaa_b"));
+
+  // Scaled first literal (29 a's) crossing the FIFO capacity boundary.
+  for (const auto len : {36U, 38U, 42U, 48U}) {
+    EXPECT_TRUE(matches(std::string(len, 'a') + "b", scaled)) << "len=" << len;
+    EXPECT_TRUE(matches(std::string(len, 'a') + "b", scaledPercent)) << "len=" << len;
+    EXPECT_FALSE(matches(std::string(len, 'a'), scaled)) << "len=" << len;
+  }
+
+  // Delayed UTF-8 windows (multi-byte literals and underscores spanning wide
+  // code points) mixed with repeated first literals.
+  const std::vector<std::pair<std::string, std::string>> delayedCases = {
+    {std::string(9, 'a') + emoji + "xb", "%a_" + emoji + "_b"},
+    {std::string(9, 'a') + emoji + "b", "%a_" + emoji + "_b"},
+    {std::string(9, 'a') + emoji + "b", "%a_" + emoji + "_b%"},
+    {std::string(12, 'a') + "x" + emoji + "yb", "%a_" + emoji + "_b"},
+    {e + "_" + emoji + "x" + cjk, "%" + e + "_" + emoji + "_" + cjk + "%"},
+    {e + "_" + emoji + cjk, "%" + e + "_" + emoji + "_" + cjk + "%"},
+    {std::string(7, 'a') + e + "a" + emoji + "y" + cjk, "%a_" + e + "_a_" + emoji + "_" + cjk + "%"},
+    {std::string(12, 'a') + e + "x" + cjk, "%a_" + e + "_" + cjk + "%"},
+    {std::string(12, 'a') + emoji + cjk, "%a_" + e + "_" + cjk + "%"},
+  };
+  for (const auto &[text, pattern] : delayedCases) { checkAgainstReferences(text, pattern); }
+
+  // Sweep a range of text lengths and repeated-literal patterns. These all go
+  // through the delayed queue and eviction paths at different capacities.
+  const std::vector<std::string> sweepPatterns = {
+    "%a_aaaa_b",
+    scaled,
+    scaledPercent,
+    "%a_a_a_a_a_a_b%",
+    "%a_a_a_a_a_a_a_a_a_a_a_a_a_b%",
+    "%" + e + "_" + emoji + "_a%",
+    "%" + emoji + "_" + e + "_b%",
+  };
+  for (const auto &pattern : sweepPatterns) {
+    for (size_t len = 0; len <= 48; len++) {
+      for (const auto &suffix : std::vector<std::string>{"b", "bb", emoji + "b", cjk + "b"}) {
+        std::string text(len, 'a');
+        text += suffix;
+        checkAgainstReferences(text, pattern);
+      }
+    }
+  }
+}
+
 auto main(int argc, char **argv) -> int {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

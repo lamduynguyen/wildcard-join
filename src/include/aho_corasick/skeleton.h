@@ -37,11 +37,28 @@ class Matcher {
   /* Misc helpers */
   inline auto CurrentSegmentIdx() { return segment_idx_; }
 
+  using SlotHandle = FIFOCache<u64, u16>::Handle;
+
   inline auto GetAndRemove(u64 text_pat_diff) { return match_.GetAndRemove(text_pat_diff); }
 
   inline auto Contain(u64 text_pat_diff) const { return match_.Contain(text_pat_diff); }
 
   inline auto Upsert(u64 text_pat_diff, u64 pat_cursor) { match_.Upsert(text_pat_diff, pat_cursor); }
+
+  inline auto ReserveSlot() { return match_.Reserve(); }
+
+  inline auto Take(u64 text_pat_diff, SlotHandle &handle, u64 &pat_cursor) -> bool {
+    u16 cursor = 0;
+    if (!match_.Take(text_pat_diff, handle, cursor)) { return false; }
+    pat_cursor = cursor;
+    return true;
+  }
+
+  inline void FillSlot(SlotHandle handle, u64 text_pat_diff, u64 pat_cursor) {
+    match_.Fill(handle, text_pat_diff, static_cast<u16>(pat_cursor));
+  }
+
+  inline void RemoveSlot(SlotHandle handle) { match_.Remove(handle); }
 
   // Put the matcher back in the state InitializeMatcher() would have left it
   // in, without allocating a new one. Skeleton::ResetMatcher() is the caller,
